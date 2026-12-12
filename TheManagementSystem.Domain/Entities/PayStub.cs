@@ -7,11 +7,6 @@ namespace TheManagementSystem.Domain.Entities
     public class PayStub
     {
         public int Id { get; set; }
-        public int PlaseOfWorkId {  get; set; }
-        public int UserId { get; set; }
-        public int AccountId { get; set; }
-        public int CategoryId {  get; set; }
-        public int TransactionId { get; set; }
         public decimal BaseSalary { get; set; }
         public decimal Bonus { get; set; }
         public decimal OtherAccruals { get; set; }
@@ -21,11 +16,16 @@ namespace TheManagementSystem.Domain.Entities
         public decimal OtherDeductions { get; set; }
         public decimal TotalDeducted => IncomeTax + PensionContribution + OtherDeductions;
         public decimal NetAmount => TotalAccrued - TotalDeducted;
-        public Account Account { get; set; }
-        public Category Category { get; set; }
-        public Transaction Transaction { get; set; }
-        public PlaceOfWork PlaseOfWork { get; set; }
+        public int UserId { get; set; }
         public User User { get; set; }
+        public int AccountId { get; set; }
+        public Account Account { get; set; }
+        public int CategoryId {  get; set; }
+        public Category Category { get; set; }
+        public int TransactionId { get; set; }
+        public Transaction Transaction { get; set; }
+        public int PlaseOfWorkId {  get; set; }
+        public PlaceOfWork PlaseOfWork { get; set; }
         public ICollection<WorkDay> WorkDays { get; set; } = new List<WorkDay>();
     }
 }

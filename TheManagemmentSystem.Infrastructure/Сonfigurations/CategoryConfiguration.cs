@@ -36,7 +36,7 @@ namespace TheManagemmentSystem.Infrastructure.Сonfigurations
                    .WithOne(x => x.Category)
                    .HasForeignKey(x => x.CategoryId)
                    .OnDelete(DeleteBehavior.Restrict);
-            builder.HasMany(x => x.BillingStatements)
+            builder.HasMany(x => x.PayStubs)
                    .WithOne(x => x.Category)
                    .HasForeignKey(x => x.CategoryId)
                    .OnDelete(DeleteBehavior.Restrict);
