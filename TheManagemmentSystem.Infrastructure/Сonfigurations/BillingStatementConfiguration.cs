@@ -45,7 +45,7 @@ namespace TheManagemmentSystem.Infrastructure.Сonfigurations
                    .HasForeignKey(x => x.AccountId)
                    .OnDelete(DeleteBehavior.Restrict);
             builder.HasOne(x => x.Category)
-                   .WithMany(x => x.BillingStatements)
+                   .WithMany(x => x.PayStubs)
                    .HasForeignKey(x => x.CategoryId)
                    .OnDelete(DeleteBehavior.Restrict);
             builder.HasOne(x => x.Transaction)

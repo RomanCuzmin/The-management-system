@@ -14,12 +14,12 @@ namespace TheManagementSystem.Domain.Repositories
         public Task<List<Account>> GetAccountsByNameAsync(string name);
         public Task<List<Account>> GetAccountsByCurrencyAsync(Currency currency);
         public Task<List<Account>> GetAccountsByTypeAsync(AccountType type);
-        public Task<List<Account>> GetAccountsByUserIdAsync(int userId);
-        public Task<Account?> GetAccountByIdAndUserIdAsync(int id, int userId);
+        public Task<List<Account>> GetUserAccountsAsync(int userId);
+        public Task<Account?> GetUserAccountByIdAsync(int id, int userId);
         public Task<List<Account>> GetAllAccountsWithTransactionsAsync();
-        public Task<Account?> GetAccountByNameAndUserIdAsync(string name, int userId);
-        public Task<List<Account>> GetAccountsByTypeAndUserIdAsync(AccountType type, int userId);
-        public Task<List<Account>> GetAccountsByCurrencyAndUserIdAsync(Currency currency, int userId);
+        public Task<Account?> GetUserAccountByNameAsync(string name, int userId);
+        public Task<List<Account>> GetUserAccountsByTypeAsync(AccountType type, int userId);
+        public Task<List<Account>> GetUserAccountsByCurrencyAsync(Currency currency, int userId);
         public Task<Account?> GetAccountByIdWithTransactionsAsync(int id);
         public Task<List<Account>> GetAccountsByNameWithTransactionsAsync(string name);
         public Task<List<Account>> GetAccountsByTypeWithTransactionsAsync(AccountType type);
