@@ -18,9 +18,7 @@ namespace TheManagementSystem.Tests.Repositories.AccountTests
         public async Task GetByUserId_ReturnsOnlyUserAccounts()
         {
             await AccountSeedData.DefaultAsync(Context);
-
-            var result = await _repository.GetUserAccountsAsync(1);
-
+            var result = await _repository.GetUserAccountsAsync(userId: 1);
             Assert.Equal(2, result.Count);
             Assert.All(result, a => Assert.Equal(1, a.UserId));
         }
@@ -29,19 +27,18 @@ namespace TheManagementSystem.Tests.Repositories.AccountTests
         public async Task GetByUserId_NonExistingUser_ReturnsEmpty()
         {
             await AccountSeedData.DefaultAsync(Context);
-
-            var result = await _repository.GetUserAccountsAsync(999);
-
+            var result = await _repository.GetUserAccountsAsync(userId :999);
             Assert.Empty(result);
         }
 
-        [Fact]
-        public async Task GetByIdAndUserId_ReturnsOwnedAccount()
+        [Theory]
+        [InlineData(1,1)]
+        [InlineData(2,1)]
+        [InlineData(3,2)]
+        public async Task GetByIdAndUserId_ReturnsOwnedAccount(int id, int userId)
         {
             await AccountSeedData.DefaultAsync(Context);
-
-            var result = await _repository.GetUserAccountByIdAsync(id: 1, userId: 1);
-
+            var result = await _repository.GetUserAccountByIdAsync(id, userId);
             Assert.NotNull(result);
             Assert.Equal(1, result.Id);
             Assert.Equal(1, result.UserId);
@@ -51,9 +48,7 @@ namespace TheManagementSystem.Tests.Repositories.AccountTests
         public async Task GetByIdAndUserId_NonExisting_ReturnsNull()
         {
             await AccountSeedData.DefaultAsync(Context);
-
             var result = await _repository.GetUserAccountByIdAsync(id: 999, userId: 999);
-
             Assert.Null(result);
         }
 

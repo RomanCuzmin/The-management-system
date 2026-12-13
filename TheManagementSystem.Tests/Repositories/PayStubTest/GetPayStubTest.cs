@@ -131,13 +131,7 @@ namespace TheManagementSystem.Tests.Repositories.PayStubTest
         {
             await PaysStubSeedData.DefaultAsync(Context);
             var result = await _repository.GetPayStubsByPlaceOfWorkIdAsync(999);
-            Assert.Empty(result)
+            Assert.Empty(result);
         }
-        //public Task<List<PayStub>> GetAllPayStubsAsync();
-        //public Task<PayStub?> GetPayStubByIdAsync(int id);
-        //public Task<List<PayStub>> GetPayStubsByAccountIdAsync(int accountId);
-        //public Task<List<PayStub>> GetPayStubsByTransactionIdAsync(int transactionId);
-        //public Task<List<PayStub>> GetPayStubsByCategoryIdAsync(int categoryId);
-        //public Task<List<PayStub>> GetPayStubsByPlaceOfWorkIdAsync(int plaseOfWorkId);
     }
 }

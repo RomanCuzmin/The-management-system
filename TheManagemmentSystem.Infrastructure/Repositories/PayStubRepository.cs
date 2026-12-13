@@ -74,13 +74,14 @@ namespace TheManagemmentSystem.Infrastructure.Repositories
                                                                                                    .Where(x => x.CategoryId == categoryId)
                                                                                                    .ToListAsync();
         // Асинхронный метод для получения расчетных листов по id транзакции из базы данных с загруженными связанными данными
-        public async Task<PayStub?> GetPayStubByTransactionIdWithDetailsAsync(int transactionId) => await _context.PayStubs
+        public async Task<List<PayStub?>> GetPayStubByTransactionIdWithDetailsAsync(int transactionId) => await _context.PayStubs
                                                                                                     .Include(x => x.User)
                                                                                                     .Include(x => x.PlaseOfWork)
                                                                                                     .Include(x => x.Account)
                                                                                                     .Include(x => x.Category)
                                                                                                     .Include(x => x.Transaction)
-                                                                                                    .SingleOrDefaultAsync(x => x.TransactionId == transactionId);
+                                                                                                    .Where(x => x.TransactionId == transactionId)
+                                                                                                    .ToListAsync();
         // Асинхронный метод для получения расчетных листов по id места работы из базы данных с загруженными связанными данными
         public async Task<List<PayStub>> GetPayStubsByPlaceOfWorkIdWithDetailsAsync(int plaseOfWorkId) => await _context.PayStubs
                                                                                                        .Include(x => x.User)
@@ -137,13 +138,14 @@ namespace TheManagemmentSystem.Infrastructure.Repositories
                                                                                                                      .Where(x => x.UserId == userId && x.PlaseOfWorkId == plaseOfWorkId)
                                                                                                                      .ToListAsync();
         // Асинхронный метод для получения расчетных листов пользователя по id транзакции из базы данных с загруженными связанными даннными
-        public async Task<PayStub?> GetPayStubByTransactionIdAndUserIdWithDetailsAsync(int userId, int transactionId) => await _context.PayStubs
+        public async Task<List<PayStub?>> GetPayStubByTransactionIdAndUserIdWithDetailsAsync(int userId, int transactionId) => await _context.PayStubs
                                                                                                                .Include(x => x.User)
                                                                                                                .Include(x => x.PlaseOfWork)
                                                                                                                .Include(x => x.Account)
                                                                                                                .Include(x => x.Category)
                                                                                                                .Include(x => x.Transaction)
-                                                                                                               .SingleOrDefaultAsync(x => x.UserId == userId  && x.TransactionId == transactionId);
+                                                                                                               .Where(x => x.UserId == userId  && x.TransactionId == transactionId)
+                                                                                                               .ToListAsync();
         #endregion
         #region Методы для добавления, обновления или удаления расчетного листка с сохранением или без
         // Асинхонный метод для добавления расчетного листа в базу данных без сохранения
