@@ -36,13 +36,12 @@ namespace TheManagementSystem.Tests.Repositories.BudgetTest
         public async Task Update_UpdatesInContext_WithoutSaving()
         {
             await BudgetSeedData.DefaultAsync(Context);
-            var budget = (await Context.Budgets.FindAsync(1))!;
+            var budget = await Context.Budgets.FindAsync(1);
             budget.PlannedAmount = 9999m;
 
             _repository.UpdateBudget(budget);
 
-            var tracked = Context.ChangeTracker.Entries<Budget>()
-                .Single(e => e.Entity.Id == budget.Id);
+            var tracked = Context.ChangeTracker.Entries<Budget>().Single(e => e.Entity.Id == budget.Id);
             var persisted = await Context.Budgets.AsNoTracking()
                 .SingleAsync(b => b.Id == budget.Id);
 
