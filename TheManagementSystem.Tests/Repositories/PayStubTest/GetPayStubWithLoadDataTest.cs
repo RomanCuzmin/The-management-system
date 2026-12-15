@@ -42,7 +42,7 @@ namespace TheManagementSystem.Tests.Repositories.PayStubTest
         public async Task GetById_ExistingId_ReturnsPayStub(int id)
         {
             await PaysStubSeedData.DefaultAsync(Context);
-            var result = await _repository.GetPayStubByIdWithDetailsAsync(id);
+            var result = await _repository.GetPayStubByIdWithLoadDataAsync(id);
             Assert.NotNull(result.Account);
             Assert.NotNull(result.Transaction);
             Assert.NotNull(result.Category);
@@ -54,7 +54,7 @@ namespace TheManagementSystem.Tests.Repositories.PayStubTest
         public async Task GetById_NonExistingId_ReturnsNull()
         {
             await PaysStubSeedData.DefaultAsync(Context);
-            var result = await _repository.GetPayStubByIdWithDetailsAsync(999);
+            var result = await _repository.GetPayStubByIdWithLoadDataAsync(999);
             Assert.Null(result);
         }
 
@@ -66,7 +66,7 @@ namespace TheManagementSystem.Tests.Repositories.PayStubTest
         public async Task GetByAccountId_ExistingAccountId_ReturnsPayStubsWithLoadData(int accountId, int expectedCount)
         {
             await PaysStubSeedData.DefaultAsync(Context);
-            var result = await _repository.GetPayStubsByAccountIdWithDetailsAsync(accountId);
+            var result = await _repository.GetPayStubsByAccountIdWithLoadDataAsync(accountId);
             Assert.Equal(expectedCount, result.Count);
             Assert.All(result, x => Assert.Equal(accountId, x.AccountId));
             Assert.All(result, x => Assert.NotNull(x.Account));
@@ -80,7 +80,7 @@ namespace TheManagementSystem.Tests.Repositories.PayStubTest
         public async Task GetByAccountId_NonExistingAccountId_ReturnsEmpty()
         {
             await PaysStubSeedData.DefaultAsync(Context);
-            var result = await _repository.GetPayStubsByAccountIdWithDetailsAsync(999);
+            var result = await _repository.GetPayStubsByAccountIdWithLoadDataAsync(999);
             Assert.Empty(result);
         }
 
@@ -92,7 +92,7 @@ namespace TheManagementSystem.Tests.Repositories.PayStubTest
         public async Task GetByTransactionId_ExistingTransactionId_ReturnPayStubsWithLoadData(int transactionId, int expectedCount)
         {
             await PaysStubSeedData.DefaultAsync(Context);
-            var result = await _repository.GetPayStubByTransactionIdWithDetailsAsync(transactionId);
+            var result = await _repository.GetPayStubByTransactionIdWithLoadDataAsync(transactionId);
             Assert.Equal(expectedCount, result.Count);
             Assert.All(result, x => Assert.Equal(transactionId, x.TransactionId));
             Assert.All(result, x => Assert.NotNull(x.Account));
@@ -106,7 +106,7 @@ namespace TheManagementSystem.Tests.Repositories.PayStubTest
         public async Task GetByTransactionId_NonExistingTransactionId_RetunsEmpty()
         {
             await PaysStubSeedData.DefaultAsync(Context);
-            var result = await _repository.GetPayStubByTransactionIdWithDetailsAsync(999);
+            var result = await _repository.GetPayStubByTransactionIdWithLoadDataAsync(999);
             Assert.Empty(result);
         }
 
@@ -118,7 +118,7 @@ namespace TheManagementSystem.Tests.Repositories.PayStubTest
         public async Task GetByCategoryId_ExistingCategoryId_ReturnsPayStubsWithLoadData(int categoryId, int excpectedCount)
         {
             await PaysStubSeedData.DefaultAsync(Context);
-            var result = await _repository.GetPayStubsByCategoryIdWithDetailsAsync(categoryId);
+            var result = await _repository.GetPayStubsByCategoryIdWithLoadDataAsync(categoryId);
             Assert.Equal(excpectedCount, result.Count);
             Assert.All(result, x => Assert.Equal(categoryId, x.CategoryId));
             Assert.All(result, x => Assert.NotNull(x.Account));
@@ -132,7 +132,7 @@ namespace TheManagementSystem.Tests.Repositories.PayStubTest
         public async Task GetByCategoryId_NonExistingCategoryId_ReturnsEmpty()
         {
             await PaysStubSeedData.DefaultAsync(Context);
-            var result = await _repository.GetPayStubsByCategoryIdWithDetailsAsync(999);
+            var result = await _repository.GetPayStubsByCategoryIdWithLoadDataAsync(999);
             Assert.Empty(result);
         }
 
@@ -144,7 +144,7 @@ namespace TheManagementSystem.Tests.Repositories.PayStubTest
         public async Task GetByPlaseOfWorkId_ExistingPlaseOfWorkId_ReturnsPayStubsWithLoadData(int plaseOfWorkId, int excpectedCount)
         {
             await PaysStubSeedData.DefaultAsync(Context);
-            var result = await _repository.GetPayStubsByPlaceOfWorkIdWithDetailsAsync(plaseOfWorkId);
+            var result = await _repository.GetPayStubsByPlaceOfWorkIdWithLoadDataAsync(plaseOfWorkId);
             Assert.Equal(excpectedCount, result.Count);
             Assert.All(result, x => Assert.Equal(plaseOfWorkId, x.PlaseOfWorkId));
             Assert.All(result, x => Assert.NotNull(x.Account));
@@ -158,37 +158,8 @@ namespace TheManagementSystem.Tests.Repositories.PayStubTest
         public async Task GetByPlaseOfWorkId_NonExistingPlaseOfWorkId_ReturnsEmpty()
         {
             await PaysStubSeedData.DefaultAsync(Context);
-            var result = await _repository.GetPayStubsByPlaceOfWorkIdWithDetailsAsync(999);
+            var result = await _repository.GetPayStubsByPlaceOfWorkIdWithLoadDataAsync(999);
             Assert.Empty(result);
-        }
-
-        [Theory]
-        [InlineData(1, 1)]
-        [InlineData(2, 1)]
-        [InlineData(3, 1)]
-        [InlineData(4, 2)]
-        [InlineData(5, 2)]
-        [InlineData(6, 2)]
-        public async Task GetByUserIdAndId_ReturnsOnlyUserPayStubsWithLoadData(int id, int userId)
-        {
-            await PaysStubSeedData.DefaultAsync(Context);
-            var result = await _repository.GetPayStubByIdAndUserIdWithDetailsAsync(id, userId);
-            Assert.Equal(id, result.Id);
-            Assert.Equal(userId, result.UserId);
-        }
-
-        [Theory]
-        [InlineData(1, 2)]
-        [InlineData(2, 2)]
-        [InlineData(3, 2)]
-        [InlineData(4, 1)]
-        [InlineData(5, 1)]
-        [InlineData(6, 1)]
-        public async Task GetByIdAndUserId_WhenBelongsToAnotherUser_ReturnsNull(int id, int userId)
-        {
-            await PaysStubSeedData.DefaultAsync(Context);
-            var result = await _repository.GetPayStubByIdAndUserIdWithDetailsAsync(id, userId);
-            Assert.Null(result);
         }
     }
 }

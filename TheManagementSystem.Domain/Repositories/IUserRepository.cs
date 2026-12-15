@@ -14,17 +14,14 @@ namespace TheManagementSystem.Domain.Repositories
         public Task<User?> GetUserByEmailAndPasswordAsync(string email, string password);
         public Task<User?> GetUserByPhoneNumberAsync(string phoneNumber);
         public Task<List<User>> GetUsersByNotificationTypeAsync(NotificationType notificationType);
-        public Task<List<User>> GetAllUsersWithDetailsAsync();
-        public Task<User?> GetUserByIdWithDetailsAsync(int id);
-        public Task<User?> GetUserByEmailWithDetailsAsync(string email);
-        public Task<User?> GetUserByEmailAndPasswordWithDetailsAsync(string email, string password);
-        public Task<User?> GetUserByPhoneNumberWithDetailsAsync(string phoneNumber);
-        public Task<List<User>> GetUsersByNotificationTypeWithDetailsAsync(NotificationType notificationType);
-        public Task AddUserAsync(User userToAdd);
+        public Task<List<User>> GetAllUsersWithLoadDataAsync();
+        public Task<User?> GetUserByIdWithLoadDataAsync(int id);
+        public Task<User?> GetUserByEmailWithLoadDataAsync(string email);
+        public Task<User?> GetUserByEmailAndPasswordWithLoadDataAsync(string email, string password);
+        public Task<User?> GetUserByPhoneNumberWithLoadDataAsync(string phoneNumber);
+        public Task<List<User>> GetUsersByNotificationTypeWithoadDataAsync(NotificationType notificationType);
+        public void AddUser(User userToAdd);
         public void UpdateUser(User userToUpdate);
         public void DeleteUser(User userToDelete);
-        public Task AddUserAndSaveAsync(User userToAdd);
-        public Task UpdateUserAndSaveAsync(User userToUpdate);
-        public Task DeleteUserAndSaveAsync(User userToDelete);
     }
 }

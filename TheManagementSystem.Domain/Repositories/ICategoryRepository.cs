@@ -13,19 +13,16 @@ namespace TheManagementSystem.Domain.Repositories
         public Task<Category?> GetUserCategoryByIdAsync(int id, int userId);
         public Task<Category?> GetUserCategoriesByNameAsync(string name, int userId);
         public Task<List<Category>> GetUserCategoriesByTypeAsync(TransactionType type, int userId);
-        public Task<List<Category>> GetAllCategoriesWithDetailsAsync();
-        public Task<Category?> GetCategoryByIdWithDetailsAsync(int id);
-        public Task<List<Category>> GetCategoriesByNameWithDetailsAsync(string name);
-        public Task<List<Category>> GetCategoriesByTypeWithDetailsAsync(TransactionType type);
-        public Task<List<Category>> GetUserCategoriesByIdWithDetailsAsync(int userId);
-        public Task<Category?> GetUserCategoryByIdWithDetailsAsync(int id, int userId);
-        public Task<Category?> GetUserCategoryByNameWithDetailsAsync(string name, int userId);
-        public Task<List<Category>> GetUserCategoriesByTypeWithDetailsAsync(TransactionType type, int userId);
-        public Task AddCategoryAsync(Category categoryToAdd);
+        public Task<List<Category>> GetAllCategoriesWithLoadDataAsync();
+        public Task<Category?> GetCategoryByIdWithLoadDataAsync(int id);
+        public Task<List<Category>> GetCategoriesByNameWithLoadDataAsync(string name);
+        public Task<List<Category>> GetCategoriesByTypeWithLoadDataAsync(TransactionType type);
+        public Task<List<Category>> GetUserCategoriesByIdWithLoadDataAsync(int userId);
+        public Task<Category?> GetUserCategoryByIdWithLoadDataAsync(int id, int userId);
+        public Task<Category?> GetUserCategoryByNameWithLoadDataAsync(string name, int userId);
+        public Task<List<Category>> GetUserCategoriesByTypeWithLoadDataAsync(TransactionType type, int userId);
+        public void AddCategory(Category categoryToAdd);
         public void UpdateCategoryAsync(Category categoryToUpdate);
         public  void DeleteCategoryAsync(Category categoryToDelete);
-        public Task AddCategoryAndSaveAsync(Category categoryToAdd);
-        public Task UpdateCategoryAndSaveAsync(Category categoryToUpdate);
-        public Task DeleteCategoryAndSaveAsync(Category categoryToDelete);
     }
 }

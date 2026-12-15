@@ -20,7 +20,7 @@ namespace TheManagemmentSystem.Infrastructure.Repositories
         // Асинхронный метод для получения персональных данных по имени
         public async Task<List<PersonalData>> GetPersonalDataByNameAsync(string name) => await _context.PersonalData.Where(x => x.Name == name).ToListAsync();
         // Асинхронный метод для получения персональных данных по фамилии
-        public async Task<List<PersonalData>> GetPersonalDataBySurnameAsync(string surName) => await _context.PersonalData.Where(x => x.SurName == surName).ToListAsync();
+        public async Task<List<PersonalData>> GetPersonalDataBySurNameAsync(string surName) => await _context.PersonalData.Where(x => x.SurName == surName).ToListAsync();
         // Асинхонный метод для получения персональных данных по отчеству
         public async Task<List<PersonalData>> GetPersonalDataByPatronymicAsync(string patronymic) => await _context.PersonalData.Where(x => x.Patronymic == patronymic).ToListAsync();
         #endregion
@@ -38,33 +38,11 @@ namespace TheManagemmentSystem.Infrastructure.Repositories
         #endregion
         #region Методы для сохранения, обновления или удаление персональных данных с сохранением или без 
         // Асинхронный метод для добавления персональных данных пользователя без сохранения
-        public async Task AddPersonalDataAsync(PersonalData personalDataToAdd) => await _context.PersonalData.AddAsync(personalDataToAdd);
+        public void AddPersonalData(PersonalData personalDataToAdd) => _context.PersonalData.Add(personalDataToAdd);
         // Асинхронный метод для возвращения персональных данных пользователя без сохранения
         public void UpdatePersonalData(PersonalData personalDataToUpdate) => _context.PersonalData.Update(personalDataToUpdate);
         // Асинхронный метод для удаления персональных данных пользователя без сохранения
         public void DeletePersonalData(PersonalData personalDataToDelete) => _context.Remove(personalDataToDelete);
-
-        // Асинхронный метод для добавления персональных данных с сохранением
-        public async Task AddPersonalDataAndSaveAsync(PersonalData personalDataToAdd)
-        {
-            await _context.PersonalData.AddAsync(personalDataToAdd);
-            await _context.SaveChangesAsync();
-        }
-
-        // Асинхронный метод для обновления персональных данных с сохранением
-        public async Task UpdatePersonalDataAndSaveAsync(PersonalData personalDataToUpdate)
-        {
-            _context.PersonalData.Update(personalDataToUpdate);
-            await _context.SaveChangesAsync();
-        }
-
-        // Асинхронный метод для удаления персональных данных с сохранением
-        public async Task DeletePersonalDataAndSaveAsync(PersonalData personalDataToDelete)
-        {
-            _context.PersonalData.Remove(personalDataToDelete);
-            await _context.SaveChangesAsync();
-        }
-
         #endregion
     }
 }

@@ -11,24 +11,21 @@ namespace TheManagementSystem.Domain.Repositories
         public Task<Tag?> GetTagByIdAsync(int id);
         public Task<List<Tag>> GetTagsByCategoryIdAsync(int categoryId);
         public Task<List<Tag>> GetTagsByNameAsync(string name);
-        public Task<List<Tag>> GetTagsByUserIdAsync(int userId);
-        public Task<Tag?> GetTagByIdAndUserIdAsync(int id, int userId);
-        public Task<List<Tag>> GetTagsByCategoryIdAndUserIdAsync(int categoryId, int userId);
-        public Task<Tag?> GetTagByNameAndUserIdAsync(string name, int userId);
-        public Task<List<Tag>> GetAllTagsWithDetailsAsync();
-        public Task<Tag?> GetTagByIdWithDetailsAsync(int id);
-        public Task<List<Tag>> GetTagsByCategoryIdWithDetailsAsync(int categoryId);
-        public Task<List<Tag>> GetTagsByNameWithDetailsAsync(string name);
-        public Task<List<Tag>> GetTagsByUserIdWithDetailsAsync(int userId);
-        public Task<Tag?> GetTagByIdAndUserIdWithDetailsAsync(int id, int userId);
-        public Task<List<Tag>> GetTagByCategoryIdAndndUserIdWithDetailsAsync(int categoryId, int userId);
-        public Task<Tag?> GetTagByNameAndUserIdWithDetailsAsync(string name, int userId);
-        public Task AddTagAsync(Tag tagToAdd);
+        public Task<List<Tag>> GetUserTagsAsync(int userId);
+        public Task<Tag?> GetUserTagByIdAsync(int id, int userId);
+        public Task<List<Tag>> GetUserTagsByCategoryIdAsync(int categoryId, int userId);
+        public Task<Tag?> GetUserTagByNameAsync(string name, int userId);
+        public Task<List<Tag>> GetAllTagsWithLoadDataAsync();
+        public Task<Tag?> GetTagByIdWithLoadDataAsync(int id);
+        public Task<List<Tag>> GetTagsByCategoryIdWithLoadDataAsync(int categoryId);
+        public Task<List<Tag>> GetTagsByNameWithLoadDataAsync(string name);
+        public Task<List<Tag>> GetUserTagsWithLoadDataAsync(int userId);
+        public Task<Tag?> GetUserTagByIdWithLoadDataAsync(int id, int userId);
+        public Task<List<Tag>> GetUserTagsByCategoryIdWithLoadDataAsync(int categoryId, int userId);
+        public Task<Tag?> GetUserTagByNameWithLoadDataAsync(string name, int userId);
+        public void AddTag(Tag tagToAdd);
         public void UpdateTag(Tag tagToUpdate);
         public void DeleteTag(Tag tagToDelete);
-        public Task AddTagAndSaveAsync(Tag tagToAdd);
-        public Task UpdateTagAndSaveAsync(Tag tagToUpdate);
-        public Task DeleteTagAndSaveAsync(Tag tagToDelete);
     }
 }
 

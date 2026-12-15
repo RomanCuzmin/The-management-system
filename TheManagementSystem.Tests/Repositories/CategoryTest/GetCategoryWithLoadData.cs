@@ -9,11 +9,11 @@ using TheManagemmentSystem.Infrastructure.Repositories;
 
 namespace TheManagementSystem.Tests.Repositories.CategoryTest
 {
-    public class GetCategoryWithDetailsTest : RepositoryTestBase
+    public class GetCategoryWithLoadData : RepositoryTestBase
     {
         private readonly CategoryRepository _repository;
 
-        public GetCategoryWithDetailsTest(CategoryRepository repository)
+        public GetCategoryWithLoadData(CategoryRepository repository)
         {
             _repository = repository;
         }
@@ -23,7 +23,7 @@ namespace TheManagementSystem.Tests.Repositories.CategoryTest
         {
             await CategorySeedData.DefaultAsync(Context);
 
-            var result = await _repository.GetAllCategoriesWithDetailsAsync();
+            var result = await _repository.GetAllCategoriesWithLoadDataAsync();
 
             Assert.Equal(4, result.Count);
             Assert.All(result, x => Assert.NotEmpty(x.Tags));
@@ -36,7 +36,7 @@ namespace TheManagementSystem.Tests.Repositories.CategoryTest
         [Fact]
         public async Task GetAll_WhenEmpty_ReturnsEmpty()
         {
-            var result = await _repository.GetAllCategoriesWithDetailsAsync();
+            var result = await _repository.GetAllCategoriesWithLoadDataAsync();
 
             Assert.Empty(result);
         }
@@ -50,7 +50,7 @@ namespace TheManagementSystem.Tests.Repositories.CategoryTest
         {
             await CategorySeedData.DefaultAsync(Context);
 
-            var result = await _repository.GetCategoryByIdWithDetailsAsync(id);
+            var result = await _repository.GetCategoryByIdWithLoadDataAsync(id);
 
             Assert.Equal(id, result.Id);
             Assert.NotEmpty(result.Tags);
@@ -65,7 +65,7 @@ namespace TheManagementSystem.Tests.Repositories.CategoryTest
         {
             await CategorySeedData.DefaultAsync(Context);
 
-            var result = await _repository.GetCategoryByIdWithDetailsAsync(999);
+            var result = await _repository.GetCategoryByIdWithLoadDataAsync(999);
 
             Assert.Null(result);
         }
@@ -77,7 +77,7 @@ namespace TheManagementSystem.Tests.Repositories.CategoryTest
         {
             await CategorySeedData.DefaultAsync(Context);
 
-            var result = await _repository.GetCategoriesByNameWithDetailsAsync(name);
+            var result = await _repository.GetCategoriesByNameWithLoadDataAsync(name);
 
             Assert.Equal(expectedCount, result.Count);
             Assert.All(result, x => Assert.Equal(name, x.Name));
@@ -93,7 +93,7 @@ namespace TheManagementSystem.Tests.Repositories.CategoryTest
         {
             await CategorySeedData.DefaultAsync(Context);
 
-            var result = await _repository.GetCategoriesByNameWithDetailsAsync("999");
+            var result = await _repository.GetCategoriesByNameWithLoadDataAsync("999");
 
             Assert.Empty(result);
         }
@@ -105,7 +105,7 @@ namespace TheManagementSystem.Tests.Repositories.CategoryTest
         {
             await CategorySeedData.DefaultAsync(Context);
 
-            var result = await _repository.GetCategoriesByTypeWithDetailsAsync(type);
+            var result = await _repository.GetCategoriesByTypeWithLoadDataAsync(type);
 
             Assert.Equal(expectedCount, result.Count);
             Assert.All(result, x => Assert.Equal(type, x.Type));
@@ -121,7 +121,7 @@ namespace TheManagementSystem.Tests.Repositories.CategoryTest
         {
             await CategorySeedData.DefaultAsync(Context);
 
-            var result = await _repository.GetCategoriesByTypeWithDetailsAsync(TransactionType.Expense);
+            var result = await _repository.GetCategoriesByTypeWithLoadDataAsync(TransactionType.Expense);
 
             Assert.Empty(result);
         }

@@ -15,43 +15,29 @@ namespace TheManagementSystem.Domain.Repositories
         public Task<List<Receipt>> GetReceiptsByStoreNameAsync(string storeName);
         public Task<List<Receipt>> GetReceiptsByTotalAmountAsync(decimal  totalAmount);
         public Task<List<Receipt>> GetReceiptsByPaymentMethodAsync(PaymentMethod paymentMenthod);
-        public Task<List<Receipt>> GetReceiptsByUserIdAsync(int userId);
-        public Task<Receipt?> GetReceiptByIdAndUserIdAsync(int id, int userId);
-        public Task<List<Receipt>> GetReceiptsByCategoryIdAndUserIdAsync(int categoryId, int userId);
-        public Task<List<Receipt>> GetReceiptsByDateAndUserIdAsync(DateOnly date, int userId);
-        public Task<List<Receipt>> GetReceiptsByStoreNameAndUserIdAsync(string storeName, int userId);
-        public Task<List<Receipt>> GetReceiptsByTotalAmountAndUserIdAsync(decimal totalAmount, int userId);
-        public Task<List<Receipt>> GetReceiptsByPaymentMethodAndUserIdAsync(PaymentMethod paymentMenthod, int userId);
-        public Task<List<Receipt>> GetAllReceiptsWithDetailsAsync();
-        public Task<Receipt?> GetReceiptByIdWithDetailsAsync(int id);
+        public Task<List<Receipt>> GetUserReceiptsAsync(int userId);
+        public Task<Receipt?> GetUserReceiptByIdAsync(int id, int userId);
+        public Task<List<Receipt>> GetUserReceiptsByCategoryIdAsync(int categoryId, int userId);
+        public Task<List<Receipt>> GetUserReceiptsByDateAsync(DateOnly date, int userId);
+        public Task<List<Receipt>> GetUserReceiptsByStoreNameAsync(string storeName, int userId);
+        public Task<List<Receipt>> GetUsetReceiptsByTotalAmountAsync(decimal totalAmount, int userId);
+        public Task<List<Receipt>> GetUserReceiptsByPaymentMethodAsync(PaymentMethod paymentMenthod, int userId);
+        public Task<List<Receipt>> GetAllReceiptsWithLoadDataAsync();
+        public Task<Receipt?> GetReceiptByIdWithLoadDataAsync(int id);
         public Task<List<Receipt>> GetReceiptsByCategoryIdWithDetailsAsync(int categoryId);
-        public Task<List<Receipt>> GetReceiptsByDateWithDetailsAsync(DateOnly date);
-        public Task<List<Receipt>> GetReceiptsByStoreNameWithDetailsAsync(string storeName);
-        public Task<List<Receipt>> GetReceiptsByTotalAmountWithDetailsAsync(decimal totalAmount);
-        public Task<List<Receipt>> GetReceiptsByPaymentMethodWithDetailsAsync(PaymentMethod paymentMenthod);
-        public Task<List<Receipt>> GetReceiptsByUserIdWithDetailsAsync(int userId);
-        public Task<Receipt?> GetReceiptByIdAndUserIdWithDetailsAsync(int id, int userId);
-        public Task<List<Receipt>> GetReceiptsByCategoryIdAndUserIdWithDetailsAsync(int categoryId, int userId);
-        public Task<List<Receipt>> GetReceiptsByDateAndUserIdWithDetailsAsync(DateOnly date, int userId);
-        public Task<List<Receipt>> GetReceiptsByStoreNameAndUserIdWithDetailsAsync(string storeName, int userId);
-        public Task<List<Receipt>> GetReceiptsByTotalAmountAndUserIdWithDetailsAsync(decimal totalAmount, int userId);
-        public Task<List<Receipt>> GetReceiptsByPaymentMethodAndUserIdWithDetailsAsync(PaymentMethod paymentMethod, int userId);
-        public Task AddReceiptAsync(Receipt receiptToAdd);
+        public Task<List<Receipt>> GetReceiptsByDateWithLoadDataAsync(DateOnly date);
+        public Task<List<Receipt>> GetReceiptsByStoreNameWithLoadDataAsync(string storeName);
+        public Task<List<Receipt>> GetReceiptsByTotalAmountWithLoadDataAsync(decimal totalAmount);
+        public Task<List<Receipt>> GetReceiptsByPaymentMethodWithLoadDataAsync(PaymentMethod paymentMenthod);
+        public Task<List<Receipt>> GetReceiptsByUserIdWithLoadDataAsync(int userId);
+        public Task<Receipt?> GetUserReceiptByIdWithLoadDataAsync(int id, int userId);
+        public Task<List<Receipt>> GetUserReceiptsByCategoryIdWithLoadDataAsync(int categoryId, int userId);
+        public Task<List<Receipt>> GetUserReceiptsByDateWithLoadDataAsync(DateOnly date, int userId);
+        public Task<List<Receipt>> GetUserReceiptsByStoreNameWithLoadDataAsync(string storeName, int userId);
+        public Task<List<Receipt>> GetUserReceiptsByTotalAmountWithDetailsAsync(decimal totalAmount, int userId);
+        public Task<List<Receipt>> GetUserReceiptsByPaymentMethodWithLoadDataAsync(PaymentMethod paymentMethod, int userId);
+        public void AddReceipt(Receipt receiptToAdd);
         public void UpdateReceipt(Receipt receiptToUpdate);
         public void DeleteReceipt(Receipt receiptToRemove);
-        public Task AddReceiptAndSaveAsync(Receipt receiptToAdd);
-        public Task UpdateReceiptAndSaveAsync(Receipt receiptToUpdate);
-        public Task DeleteReceiptAndSaveAsync(Receipt receiptToDelete);
     }
 }
-//public int Id { get; set; }
-//public int UserId { get; set; }
-//public int CategoryId { get; set; }
-//public DateTime Date { get; set; }
-//public string StoreName { get; set; }
-//public decimal TotalAmount { get; set; }
-//public PaymentMethod PaymentMethod { get; set; }
-//public string? Notes { get; set; }
-//public User User { get; set; }
-//public Category Category { get; set; }
-//public List<ReceiptItem> Items { get; set; }

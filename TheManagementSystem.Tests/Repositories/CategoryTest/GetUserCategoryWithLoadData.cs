@@ -7,11 +7,11 @@ using TheManagemmentSystem.Infrastructure.Repositories;
 
 namespace TheManagementSystem.Tests.Repositories.CategoryTest
 {
-    public class GetUserCategoryWithDetails : RepositoryTestBase
+    public class GetUserCategoryWithLoadData : RepositoryTestBase
     {
         private readonly CategoryRepository _repository;
 
-        public GetUserCategoryWithDetails(CategoryRepository repository) => _repository = repository;
+        public GetUserCategoryWithLoadData(CategoryRepository repository) => _repository = repository;
 
         [Theory]
         [InlineData(1, 2)]
@@ -20,7 +20,7 @@ namespace TheManagementSystem.Tests.Repositories.CategoryTest
         {
             await CategorySeedData.DefaultAsync(Context);
 
-            var result = await _repository.GetUserCategoriesByIdWithDetailsAsync(userId);
+            var result = await _repository.GetUserCategoriesByIdWithLoadDataAsync(userId);
 
             Assert.Equal(excpectedCount, result.Count);
             Assert.All(result, x => Assert.Equal(userId, x.UserId));

@@ -14,9 +14,9 @@ namespace TheManagementSystem.Domain.Repositories
         public Task<List<ReceiptItem>> GetReceiptItemsByNameAsync(string name);
         public Task<List<ReceiptItem>> GetReceiptItemsByQuantityAsync(decimal  quantity);
         public Task<List<ReceiptItem>> GetReceiptItemsByUnitPriceAsync(decimal totalPrice);
-        public Task<List<ReceiptItem>> GetReceiptItemsByUserIdAsync(int userId);
-        public Task<ReceiptItem?> GetReceiptItemByIdAndUserIdAsync(int id, int userId);
-        public Task<List<ReceiptItem>> GetReceiptItemsByTagIdAndUserIdAsync(int tagId, int userId);
+        public Task<List<ReceiptItem>> GetUserReceiptItemsAsync(int userId);
+        public Task<ReceiptItem?> GetUserReceiptItemByIdAsync(int id, int userId);
+        public Task<List<ReceiptItem>> GetUserReceiptItemsByTagIdAsync(int tagId, int userId);
         public Task<List<ReceiptItem>> GetReceiptItemsByReceiptIdAndUserIdAsync(int receiptId, int userId);
         public Task<List<ReceiptItem>> GetReceiptItemsByNameAndUserIdAsync(string name, int userId);
         public Task<List<ReceiptItem>> GetReceiptItemsByQuantityAndUserIdAsync(decimal quantity, int userId);
@@ -35,22 +35,8 @@ namespace TheManagementSystem.Domain.Repositories
         public Task<List<ReceiptItem>> GetReceiptItemsByNameAndUserIdWithDetailsAsync(string name, int userId);
         public Task<List<ReceiptItem>> GetReceiptItemsByQuantityAndUserIdWithDetailsAsync(decimal quantity, int userId);
         public Task<List<ReceiptItem>> GetReceiptItemsByPricePerUnitAndUserIdWithDetailsAsync(decimal totalPrice, int userId);
-        public Task AddReceiptItemAsync(ReceiptItem itemToAdd);
+        public void AddReceiptItem(ReceiptItem itemToAdd);
         public void UpdateReceiptItem(ReceiptItem itemToUpdate);
         public void DeleteReceiptItem(ReceiptItem itemToDelete);
-        public Task AddReceiptItemAndSaveAsync(ReceiptItem itemToAdd);
-        public Task UpdateReceiptItemAndSaveAsync(ReceiptItem itemToUpdate);
-        public Task DeleteReceiptItemAndSaveAsync(ReceiptItem itemToDelete);
     }
 }
-//public int Id { get; set; }
-//public int TagId { get; set; }
-//public int UserId { get; set; }
-//public int ReceiptId { get; set; }
-//public string Name { get; set; }
-//public decimal Quantity { get; set; }
-//public decimal PricePerUnit { get; set; }
-//public decimal TotalPrice => Quantity * PricePerUnit;
-//public Tag Tag { get; set; }
-//public User User { get; set; }
-//public Receipt Receipt { get; set; }
