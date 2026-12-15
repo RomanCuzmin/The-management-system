@@ -29,26 +29,8 @@ namespace TheManagemmentSystem.Infrastructure.Repositories
         public async Task<Account?> GetUserAccountByNameWithTransactionsAsync(int userId, string name) => await _context.Accounts.Include(x => x.Transactions).SingleOrDefaultAsync(x => x.UserId == userId && x.Name == name);
         public async Task<List<Account>> GetUserAccountsByTypeWithTransactionsAsync(int userId, AccountType type) => await _context.Accounts.Include(x => x.Transactions).Where(x => x.UserId == userId && x.Type == type).ToListAsync();
         public async Task<List<Account>> GetUserAccountsByCurrencyWithTransactionsAsync(int userId, Currency currency) => await _context.Accounts.Include(x => x.Transactions).Where(x => x.UserId == userId && x.Currency == currency).ToListAsync();
-        public async Task AddAccountAsync(Account accountToAdd) => await _context.Accounts.AddAsync(accountToAdd);
+        public void AddAccount(Account accountToAdd) =>  _context.Accounts.Add(accountToAdd);
         public void UpdateAccount(Account accountToUpdate) => _context.Accounts.Update(accountToUpdate);
         public void DeleteAccount(Account accountToDelete) => _context.Accounts.Remove(accountToDelete);
-
-        public async Task AddAccountAndSaveAsync(Account accountToAdd)
-        {
-            await _context.AddAsync(accountToAdd);
-            await _context.SaveChangesAsync();
-        }
-
-        public async Task UpdateAccountAndSaveAsync(Account accountToUpdate)
-        {
-            _context.Accounts.Update(accountToUpdate);
-            await _context.SaveChangesAsync();
-        }
-
-        public async Task DeleteAccountAndSaveAsync(Account accountToDelete)
-        {
-            _context.Remove(accountToDelete);
-            await _context.SaveChangesAsync();
-        }
     }
 }

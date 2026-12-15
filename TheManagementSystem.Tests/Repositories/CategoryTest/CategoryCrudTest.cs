@@ -21,7 +21,7 @@ namespace TheManagementSystem.Tests.Repositories.CategoryTest
         {
             await CategorySeedData.DefaultAsync(Context);
             var newCategory = CategorySeedData.CreateNewCategory();
-            await _repository.AddCategoryAsync(newCategory);
+            _repository.AddCategory(newCategory);
             var tracked = Context.ChangeTracker.Entries<Category>().SingleOrDefault(e => e.Entity.Id == newCategory.Id);
             var persisted = await Context.Categories.AsNoTracking().SingleOrDefaultAsync(a => a.Id == newCategory.Id);
             Assert.NotNull(tracked);
@@ -50,37 +50,6 @@ namespace TheManagementSystem.Tests.Repositories.CategoryTest
             _repository.DeleteCategoryAsync(category);
             var tracked = Context.ChangeTracker.Entries<Category>().SingleOrDefault(e => e.Entity.Id == category.Id);
             Assert.Equal(EntityState.Deleted, tracked.State);
-        }
-
-
-        [Fact]
-        public async Task AddAndSave_PersistsCategory()
-        {
-            await CategorySeedData.DefaultAsync(Context);
-            var newCategory = CategorySeedData.CreateNewCategory();
-            var persisted = await Context.Categories.AsNoTracking().SingleOrDefaultAsync(a => a.Id == newCategory.Id);
-            Assert.NotNull(persisted);
-        }
-
-        [Fact]
-        public async Task UpdateAndSave_PersistsChanges()
-        {
-            await CategorySeedData.DefaultAsync(Context);
-            var category = await Context.Categories.FindAsync(1);
-            category.Type = TransactionType.Expense;
-            await _repository.UpdateCategoryAndSaveAsync(category);
-            var persisted = await Context.Categories.AsNoTracking().SingleOrDefaultAsync(a => a.Id == category.Id);
-            Assert.Equal(TransactionType.Expense, persisted.Type);
-        }
-
-        [Fact]
-        public async Task DeleteAndSave_RemovesFromDatabase()
-        {
-            await CategorySeedData.DefaultAsync(Context);
-            var category = await Context.Categories.FindAsync(1);
-            await _repository.DeleteCategoryAndSaveAsync(category);
-            var persisted = await Context.Categories.AsNoTracking().SingleOrDefaultAsync(a => a.Id == category.Id);
-            Assert.Null(persisted);
         }
     }
 }

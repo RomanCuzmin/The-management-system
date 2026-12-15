@@ -358,5 +358,19 @@ namespace TheManagementSystem.Tests.Repositories.Infrastructure
             new WorkDay { Id = startId +1, Date = DefaultDate.AddDays(1),  HourlyRate = 320, TotalWorkHours = 9, BreakHours = 1, UserId = user.Id, User = user },
             new WorkDay { Id = startId+ 2, Date = DefaultDate.AddDays(2),  HourlyRate = 320, TotalWorkHours = 9, BreakHours = 1, UserId = user.Id, User = user }
         };
+
+        public static PayStub CreateNewPayStub(int Id = 100,decimal baseSalary = 380000, decimal bonus = 380000, decimal otherAccruals = 200000,decimal incomeTax = 13000 ,decimal pensionContribution = 1000, decimal otherDeductions = 10000)
+        {
+            return new PayStub
+            {
+                Id = Id, 
+                BaseSalary = baseSalary,
+                Bonus = bonus,
+                OtherAccruals = otherAccruals,
+                IncomeTax = incomeTax,
+                PensionContribution = pensionContribution,
+                OtherDeductions = otherDeductions
+            };
+        }
     }
  }

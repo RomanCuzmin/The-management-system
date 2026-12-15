@@ -10,32 +10,17 @@ namespace TheManagemmentSystem.Infrastructure.Repositories
     public class ReceiptItemRepository : IReceiptItemRepository
     {
         private readonly ApplicationDbContext _context;
-
         public ReceiptItemRepository(ApplicationDbContext context) => _context = context ?? throw new ArgumentNullException(nameof(context));
-        #region Методы для получения состовляющих чеков
-        // Асинхронный метод для получения всех составляющих чека
         public async Task<List<ReceiptItem>> GetAllReceiptItemsAsync() => await _context.ReceiptItems.ToListAsync();
-        // Асинхронный метод для получения состовляющей чека по id
         public async Task<ReceiptItem?> GetReceiptItemByIdAsync(int id) => await _context.ReceiptItems.SingleOrDefaultAsync(x => x.Id == id);
-        // Асинхронный метод для получения состовляющих чеков по id тэга
         public async Task<List<ReceiptItem>> GetReceiptItemsByTagIdAsync(int tagId) => await _context.ReceiptItems.Where(x => x.TagId == tagId).ToListAsync();
-        // Асинхронный метод для получения состовляющих чеков по id чека
         public async Task<List<ReceiptItem>> GetReceiptItemsByReceiptIdAsync(int receiptId) => await _context.ReceiptItems.Where(x => x.ReceiptId == receiptId).ToListAsync();
-        // Асинхронный метод для получения состовляющих чеков по имени 
         public async Task<List<ReceiptItem>> GetReceiptItemsByNameAsync(string name) => await _context.ReceiptItems.Where(x => x.Name == name).ToListAsync();
-        // Асинхронный метод для получения состовляющих чеков по цене за еденицу
         public async Task<List<ReceiptItem>> GetReceiptItemsByUnitPriceAsync(decimal unitPrice) => await _context.ReceiptItems.Where(x => x.UnitPrice == unitPrice).ToListAsync();
-        // Асинхронный метод для получения состовляющих чеков по количеству
         public async Task<List<ReceiptItem>> GetReceiptItemsByQuantityAsync(decimal quantity) => await _context.ReceiptItems.Where(x => x.Quantity == quantity).ToListAsync();
-        #endregion
-        #region Методы для получения состовляющих чеков пользователя
-        // Асинхронный метод для получения всех состовляющих чеков пользователя
-        public async Task<List<ReceiptItem>> GetReceiptItemsByUserIdAsync(int userId) => await _context.ReceiptItems.Where(x => x.UserId == userId).ToListAsync();
-        // Асинхронный метод для получения состовляющей чека пользователя по id 
-        public async Task<ReceiptItem?> GetReceiptItemByIdAndUserIdAsync(int id, int userId) => await _context.ReceiptItems.SingleOrDefaultAsync(x => x.Id == id && x.UserId == userId);
-        // Асинхронный метод для получения состовляющих чеков пользователя по id тэга
-        public async Task<List<ReceiptItem>> GetReceiptItemsByTagIdAndUserIdAsync(int tagId, int  userId) => await _context.ReceiptItems.Where(x => x.TagId == tagId && x.UserId == userId).ToListAsync();
-        // Асинхронный метод для получения состовляющих чеков пользователя по id чека
+        public async Task<List<ReceiptItem>> GetUserReceiptItemsAsync(int userId) => await _context.ReceiptItems.Where(x => x.UserId == userId).ToListAsync();
+        public async Task<ReceiptItem?> GetUserReceiptItemByIdAsync(int id, int userId) => await _context.ReceiptItems.SingleOrDefaultAsync(x => x.Id == id && x.UserId == userId);
+        public async Task<List<ReceiptItem>> GetUserReceiptItemsByTagIdAsync(int tagId, int  userId) => await _context.ReceiptItems.Where(x => x.TagId == tagId && x.UserId == userId).ToListAsync();
         public async Task<List<ReceiptItem>> GetReceiptItemsByReceiptIdAndUserIdAsync(int receiptId, int userId) => await _context.ReceiptItems.Where(x => x.ReceiptId == receiptId && x.UserId == userId).ToListAsync();
         // Асинхронный метод для получения состовляющих чеков пользователя по именни 
         public async Task<List<ReceiptItem>> GetReceiptItemsByNameAndUserIdAsync(string name, int userId) => await _context.ReceiptItems.Where(x => x.Name == name && x.UserId == userId).ToListAsync();
@@ -131,32 +116,11 @@ namespace TheManagemmentSystem.Infrastructure.Repositories
         #endregion
         #region Методы для добавления, обновления или удаления состовляющей чека с сохранением или без
         // Асинхронный метод для добавления составляющей чека без сохранения
-        public async Task AddReceiptItemAsync(ReceiptItem itemToAdd) => await _context.ReceiptItems.AddAsync(itemToAdd);
+        public void AddReceiptItem(ReceiptItem itemToAdd) => _context.ReceiptItems.Add(itemToAdd);
         // Метод для обновления составляющей чека без сохранения
         public void UpdateReceiptItem(ReceiptItem itemToUpdate) => _context.ReceiptItems.Update(itemToUpdate);
         // Метод для удаления составляющей чека без сохранения
         public void DeleteReceiptItem(ReceiptItem itemToDelete) => _context.ReceiptItems.Remove(itemToDelete);
-
-        // Асинхронный метод для добавления составляющей чека с сохранением
-        public async Task AddReceiptItemAndSaveAsync(ReceiptItem itemToAdd)
-        {
-            await _context.ReceiptItems.AddAsync(itemToAdd);
-            await _context.SaveChangesAsync();
-        }
-
-        // Асинхронный метод для обновления составляющей чека с сохранением
-        public async Task UpdateReceiptItemAndSaveAsync(ReceiptItem itemToUpdate)
-        {
-            _context.ReceiptItems.Update(itemToUpdate);
-            await _context.SaveChangesAsync();
-        }
-
-        // Асинхронный метод для удаления составляющей чека с сохранением
-        public async Task DeleteReceiptItemAndSaveAsync(ReceiptItem itemToDelete)
-        {
-            _context.ReceiptItems.Remove(itemToDelete);
-            await _context.SaveChangesAsync();
-        }
         #endregion
     }
 }

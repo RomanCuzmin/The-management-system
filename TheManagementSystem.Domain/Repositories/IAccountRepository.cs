@@ -29,11 +29,8 @@ namespace TheManagementSystem.Domain.Repositories
         public Task<Account?> GetUserAccountByNameWithTransactionsAsync(int userId, string name);
         public Task<List<Account>> GetUserAccountsByTypeWithTransactionsAsync(int userId, AccountType type);
         public Task<List<Account>> GetUserAccountsByCurrencyWithTransactionsAsync(int userId, Currency currency);
-        public Task AddAccountAsync(Account accountToAdd);
+        public void AddAccount(Account accountToAdd);
         public void UpdateAccount(Account accountToUpdate);
         public void DeleteAccount(Account accountToDelete);
-        public Task AddAccountAndSaveAsync(Account accountToAdd);
-        public Task UpdateAccountAndSaveAsync(Account accountToUpdate);
-        public Task DeleteAccountAndSaveAsync(Account accountToDelete);
     }
 }

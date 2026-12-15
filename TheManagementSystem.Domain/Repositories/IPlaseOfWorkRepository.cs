@@ -27,17 +27,8 @@ namespace TheManagementSystem.Domain.Repositories
         public Task<PlaceOfWork?> GetPlaceOfWorkByCompanyAndUserIdWithDetailsAsync(string company, int userId);
         public Task<PlaceOfWork?> GetPlaceOfWorkByDivisionAndUserIdWithDetailsAsync(string division, int userId);
         public Task<PlaceOfWork?> GetPlaceOfWorkByPostAndUserIdWithDetailsAsync(string post, int userId);
-        public Task AddPlaceOfWorkAsync(PlaceOfWork plaсeOfWorkToAdd);
+        public void AddPlaceOfWork(PlaceOfWork plaсeOfWorkToAdd);
         public void UpdatePlaceOfWork(PlaceOfWork plaсeOfWorkToUpdate);
         public void DeletePlaceOfWork(PlaceOfWork plaсeOfWorkToDelete);
-        public Task AddPlaceOfWorkAndSaveAsync(PlaceOfWork plaseOfWorkToAdd);
-        public Task UpdatePlaceOfWorkAndSaveAsync(PlaceOfWork plaseOfWorkToUpdate);
-        public Task DeletePlaceOfWorkAndSaveAsync(PlaceOfWork plaseOfWorkToDelete);
     }
 }
-//public int Id { get; set; }
-//public int UserId { get; set; }
-//public string Company { get; set; }
-//public string Division { get; set; }
-//public string Post { get; set; }
-//public string ServiceNumber { get; set; }

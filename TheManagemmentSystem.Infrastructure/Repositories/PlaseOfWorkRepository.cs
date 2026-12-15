@@ -96,32 +96,11 @@ namespace TheManagemmentSystem.Infrastructure.Repositories
         #endregion
         #region Методы для добавления, обновления или удаления рабочего места с сохранением или без 
         // Асинхронный метод для добавления рабочего места без сохранения
-        public async Task AddPlaceOfWorkAsync(PlaceOfWork plaсeOfWorkToAdd) => await _context.PlaceOfWorks.AddAsync(plaсeOfWorkToAdd);
+        public void AddPlaceOfWork(PlaceOfWork plaсeOfWorkToAdd) => _context.PlaceOfWorks.Add(plaсeOfWorkToAdd);
         // Метод для обновления рабочего места без сохранения
         public void UpdatePlaceOfWork(PlaceOfWork plaсeOfWorkToUpdate) => _context.Update(plaсeOfWorkToUpdate);
         // Метод для удаления рабочего места без сохранения
         public void DeletePlaceOfWork(PlaceOfWork plaсeOfWorkToDelete) => _context.PlaceOfWorks.Remove(plaсeOfWorkToDelete);
-        
-        // Асинхронный метод для добавления рабочего места с сохранением
-        public async Task AddPlaceOfWorkAndSaveAsync(PlaceOfWork plaseOfWorkToAdd)
-        {
-            await _context.PlaceOfWorks.AddAsync(plaseOfWorkToAdd);
-            await _context.SaveChangesAsync();
-        }
-
-        // Асинхронный метод для обновления рабочего места с сохранением
-        public async Task UpdatePlaceOfWorkAndSaveAsync(PlaceOfWork plaseOfWorkToUpdate)
-        {
-            _context.PlaceOfWorks.Update(plaseOfWorkToUpdate);
-            await _context.SaveChangesAsync();
-        }
-
-        // Асинхронный метод для удаления рабочего места с сохранением
-        public async Task DeletePlaceOfWorkAndSaveAsync(PlaceOfWork plaseOfWorkToDelete)
-        {
-            _context.PlaceOfWorks.Remove(plaseOfWorkToDelete);
-            await _context.SaveChangesAsync();
-        }
         #endregion
     }
 }

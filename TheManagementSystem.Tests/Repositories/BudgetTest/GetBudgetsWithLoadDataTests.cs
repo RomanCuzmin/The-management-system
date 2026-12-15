@@ -7,18 +7,18 @@ using TheManagemmentSystem.Infrastructure;
 
 namespace TheManagementSystem.Tests.Repositories.BudgetTest
 {
-    public class GetBudgetsWithDetailsTests : RepositoryTestBase
+    public class GetBudgetsWithLoadDataTests : RepositoryTestBase
     {
         private readonly BudgetRepository _repository;
 
-        public GetBudgetsWithDetailsTests() => _repository = new BudgetRepository(Context);
+        public GetBudgetsWithLoadDataTests() => _repository = new BudgetRepository(Context);
 
         [Fact]
         public async Task GetAll_ReturnsBudgetsWithCategoryLoaded()
         {
             await BudgetSeedData.DefaultAsync(Context);
 
-            var result = await _repository.GetAllBudgetsWithDetailsAsync();
+            var result = await _repository.GetAllBudgetsWithLoadDataAsync();
 
             Assert.Equal(8, result.Count);
             Assert.All(result, b => Assert.NotNull(b.Category));
@@ -27,7 +27,7 @@ namespace TheManagementSystem.Tests.Repositories.BudgetTest
         [Fact]
         public async Task GetAll_WhenEmpty_ReturnsEmpty()
         {
-            var result = await _repository.GetAllBudgetsWithDetailsAsync();
+            var result = await _repository.GetAllBudgetsWithLoadDataAsync();
 
             Assert.Empty(result);
         }
@@ -37,7 +37,7 @@ namespace TheManagementSystem.Tests.Repositories.BudgetTest
         {
             await BudgetSeedData.DefaultAsync(Context);
 
-            var result = await _repository.GetBudgetByIdWithDetailsAsync(1);
+            var result = await _repository.GetBudgetByIdWithLoadDataAsync(1);
 
             Assert.NotNull(result);
             Assert.Equal(1, result.Id);
@@ -49,7 +49,7 @@ namespace TheManagementSystem.Tests.Repositories.BudgetTest
         {
             await BudgetSeedData.DefaultAsync(Context);
 
-            var result = await _repository.GetBudgetByIdWithDetailsAsync(999);
+            var result = await _repository.GetBudgetByIdWithLoadDataAsync(999);
 
             Assert.Null(result);
         }
@@ -64,7 +64,7 @@ namespace TheManagementSystem.Tests.Repositories.BudgetTest
         {
             await BudgetSeedData.DefaultAsync(Context);
 
-            var result = await _repository.GetBudgetsByCategoryIdWithDetailsAsync(categoryId);
+            var result = await _repository.GetBudgetsByCategoryIdWithLoadDataAsync(categoryId);
 
             Assert.Equal(expectedCount, result.Count);
             Assert.All(result, b =>
@@ -82,7 +82,7 @@ namespace TheManagementSystem.Tests.Repositories.BudgetTest
         {
             await BudgetSeedData.DefaultAsync(Context);
 
-            var result = await _repository.GetBudgetsByPlannedAmountWithDetailsAsync(plannedAmount);
+            var result = await _repository.GetBudgetsByPlannedAmountWithLoadDataAsync(plannedAmount);
 
             Assert.Equal(expectedCount, result.Count);
             Assert.All(result, b =>
@@ -101,7 +101,7 @@ namespace TheManagementSystem.Tests.Repositories.BudgetTest
             await BudgetSeedData.DefaultAsync(Context);
             var startDate = new DateOnly(year, month, day);
 
-            var result = await _repository.GetBudgetsByStartDateWithDetailsAsync(startDate);
+            var result = await _repository.GetBudgetsByStartDateWithLoadDataAsync(startDate);
 
             Assert.Equal(expectedCount, result.Count);
             Assert.All(result, b =>
@@ -120,7 +120,7 @@ namespace TheManagementSystem.Tests.Repositories.BudgetTest
             await BudgetSeedData.DefaultAsync(Context);
             var endDate = new DateOnly(year, month, day);
 
-            var result = await _repository.GetBudgetsByEndDateWithDetailsAsync(endDate);
+            var result = await _repository.GetBudgetsByEndDateWithLoadDataAsync(endDate);
 
             Assert.Equal(expectedCount, result.Count);
             Assert.All(result, b =>
@@ -143,7 +143,7 @@ namespace TheManagementSystem.Tests.Repositories.BudgetTest
             var startDate = new DateOnly(startYear, startMonth, startDay);
             var endDate = new DateOnly(endYear, endMonth, endDay);
 
-            var result = await _repository.GetBudgetsByStartAndEndDateWithDetailsAsync(startDate, endDate);
+            var result = await _repository.GetBudgetsByStartAndEndDateWithLoadDataAsync(startDate, endDate);
 
             Assert.Equal(expectedCount, result.Count);
             Assert.All(result, b =>
